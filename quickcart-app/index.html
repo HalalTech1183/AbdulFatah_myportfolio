@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="QuickCart shopping and staff management demo application.">
+  <title>QuickCart — Store Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="QuickCart home"><span class="brand-mark">Q</span><span>quick<span class="brand-accent">cart</span><small>STORE CONSOLE</small></span></a>
+      <div class="store-status"><span class="status-dot"></span> Demo store online</div>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><strong>Prototype mode</strong><p>Changes are saved in this browser only.</p></div>
+        <button class="nav-button" id="reset-demo" type="button"><span>↻</span> Reset demo data</button>
+        <a class="back-link" href="../quickcart.html">← Back to project overview</a>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">QUICKCART / STORE</div><h1 id="page-title">Overview</h1></div>
+        <div class="topbar-right"><span class="demo-pill">DEMO</span><div class="user-chip"><span class="avatar" id="user-avatar">K</span><span><strong id="user-name">Khalid</strong><small id="user-role">Customer</small></span></div><button class="icon-button" id="logout" title="Log out" aria-label="Log out">↪</button></div>
+      </header>
+      <div id="notice-region" aria-live="polite"></div>
+      <section id="view" class="view"></section>
+      <footer class="app-footer">QuickCart browser prototype <span>•</span> SAR currency <span>•</span> VAT 15%</footer>
+    </main>
+  </div>
+  <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
