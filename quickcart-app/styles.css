@@ -695,3 +695,31 @@ tbody tr:hover{background:#f8fbf8}
  .receipt-modal .invoice-items-wrap{overflow:visible}
  .receipt-modal .invoice-items{min-width:0}
 }
+
+
+/* Dashboard inventory snapshot: give the table the full content width */
+.content-grid:has(.inventory-snapshot-wrap){grid-template-columns:minmax(0,1fr)}
+.inventory-snapshot-wrap{width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.inventory-snapshot-table{width:100%;min-width:0;table-layout:auto}
+.inventory-snapshot-table th,.inventory-snapshot-table td{padding-left:clamp(7px,1vw,13px);padding-right:clamp(7px,1vw,13px)}
+.inventory-snapshot-table td:first-child{min-width:150px}
+.inventory-snapshot-table td:last-child{min-width:150px}
+.inventory-snapshot-table .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.inventory-snapshot-table .button-small{white-space:nowrap}
+@media(max-width:760px){
+ .inventory-snapshot-table{table-layout:fixed}
+ .inventory-snapshot-table th:nth-child(2),.inventory-snapshot-table td:nth-child(2),
+ .inventory-snapshot-table th:nth-child(3),.inventory-snapshot-table td:nth-child(3){display:none}
+ .inventory-snapshot-table th:first-child,.inventory-snapshot-table td:first-child{width:42%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .inventory-snapshot-table th:nth-child(4),.inventory-snapshot-table td:nth-child(4){width:13%}
+ .inventory-snapshot-table th:nth-child(5),.inventory-snapshot-table td:nth-child(5){width:21%}
+ .inventory-snapshot-table th:nth-child(6),.inventory-snapshot-table td:nth-child(6){width:24%;min-width:0}
+ .inventory-snapshot-table td{padding:10px 5px;font-size:10px}
+ .inventory-snapshot-table .row-actions{gap:4px}
+ .inventory-snapshot-table .button-small{padding:6px 7px;min-height:30px;font-size:9px}
+}
+@media(max-width:420px){
+ .inventory-snapshot-table th:nth-child(5),.inventory-snapshot-table td:nth-child(5){width:23%}
+ .inventory-snapshot-table th:nth-child(6),.inventory-snapshot-table td:nth-child(6){width:22%}
+ .inventory-snapshot-table .button-small{padding:5px 5px;font-size:8px}
+}
