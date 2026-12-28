@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101b2d">
   <meta name="description" content="QuickCart retail storefront and staff management prototype.">
   <title>QuickCart | Retail Store Demo</title>
-  <link rel="stylesheet" href="styles.css?v=20261228">
+  <link rel="stylesheet" href="styles.css?v=20261228-2249">
 </head>
 <body>
   <div class="app-shell">
@@ -31,6 +31,13 @@
     </main>
   </div>
   <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
-  <script src="app.js?v=20261228-fix1"></script>
+  <script>
+    window.addEventListener("error", function (event) {
+      var view = document.getElementById("view");
+      if (!view) return;
+      view.innerHTML = '<div style="max-width:760px;margin:40px auto;padding:24px;background:#fff;border:1px solid #e5b8b5;border-radius:8px;color:#7d2925"><h2>QuickCart could not load</h2><p>The application script encountered an error. Please refresh this page. If the problem continues, share this message with the developer.</p><small>' + String(event.message || "Unknown script error").replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }) + '</small></div>';
+    });
+  </script>
+  <script src="app.js?v=20261228-2249"></script>
 </body>
 </html>
