@@ -723,3 +723,28 @@ tbody tr:hover{background:#f8fbf8}
  .inventory-snapshot-table th:nth-child(6),.inventory-snapshot-table td:nth-child(6){width:22%}
  .inventory-snapshot-table .button-small{padding:5px 5px;font-size:8px}
 }
+
+
+/* Compact success dialog for key completed actions */
+#modal.quickcart-alert-dialog{
+  width:min(440px,calc(100vw - 28px));
+  max-width:none;
+  max-height:calc(100dvh - 28px);
+  padding:0;
+  border:1px solid #e5ebe6;
+  border-radius:14px;
+  overflow:auto;
+  box-shadow:0 24px 80px rgba(16,35,24,.24);
+}
+#modal.quickcart-alert-dialog::backdrop{background:rgba(16,27,22,.48);backdrop-filter:blur(2px)}
+.quickcart-alert{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(22px,5vw,34px);gap:13px}
+.quickcart-alert-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#e5f2e9;color:#176b4b;font-size:27px;font-weight:800}
+.quickcart-alert-copy .invoice-kicker{margin-bottom:7px}
+.quickcart-alert-copy h2{margin:0 0 8px;color:#202a25;font-size:21px}
+.quickcart-alert-copy p{margin:0;color:#68766d;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.quickcart-alert-ok{min-width:112px;margin-top:6px}
+@media(max-width:480px){#modal.quickcart-alert-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}.quickcart-alert{padding:23px 18px}.quickcart-alert-copy h2{font-size:19px}}
+/* Receipt export dialog: constrain both axes to the viewport and allow internal scrolling */
+#modal:has(.receipt-modal){width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:hidden}
+#modal:has(.receipt-modal) .receipt-modal{width:100%;max-width:none;max-height:calc(100dvh - 24px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+@media(max-width:600px){#modal:has(.receipt-modal){width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}#modal:has(.receipt-modal) .receipt-modal{max-height:calc(100dvh - 12px);padding:12px}}
