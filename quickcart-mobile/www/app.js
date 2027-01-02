@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const KEY = "quickcart.mobile.v2";
+  const SESSION_KEY = "quickcart.session.v1";
   const $ = (s, root=document) => root.querySelector(s);
   const money = n => "SAR " + Number(n || 0).toLocaleString("en-SA",{minimumFractionDigits:2,maximumFractionDigits:2});
   const today = () => new Date().toISOString().slice(0,10);
@@ -70,6 +71,7 @@
     return heading("WORKSPACE","Settings & tools","Manage this device's local QuickCart workspace.")+
     `<div class="settings-list"><section class="panel"><div class="panel-head"><div><h2>Store information</h2><p>Local workspace details</p></div></div><div class="panel-body"><div class="field"><label>Store name</label><input id="store-name" value="${esc(state.store)}"></div><button class="button primary" style="margin-top:12px" data-save-store>Save store name</button></div></section>
     <section class="panel"><div class="panel-head"><div><h2>Data & connectivity</h2><p>Current storage and synchronization state</p></div><span class="badge amber">Local only</span></div><div class="panel-body"><div class="settings-row"><div><b>Offline access</b><small>Catalogue, stock, basket and orders are saved in this browser on this phone.</small></div><span class="badge green">Enabled</span></div><div class="settings-row"><div><b>Multi-device synchronization</b><small>Shared server connection is not configured yet. Local changes do not reach other devices.</small></div><span class="badge amber">Not connected</span></div><div class="settings-row"><div><b>Receipt format</b><small>Receipts can be viewed, printed or saved as PDF through Android's print dialog.</small></div><span class="badge blue">Available</span></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Account</h2><p>Signed in on this device</p></div></div><div class="panel-body"><button class="button danger" data-logout>Sign out</button></div></section>
     <section class="panel"><div class="panel-head"><div><h2>Development data</h2><p>Sample catalogue is included for testing the workflows.</p></div></div><div class="panel-body"><button class="button danger" data-reset>Restore sample data</button><p class="muted" style="font-size:9px;line-height:1.6">This replaces local products and orders with the original sample dataset. Use only if you want to reset this test installation.</p></div></section></div>`;
   }
   function render(){
@@ -129,6 +131,7 @@
     if(b.dataset.print){const o=state.orders.find(x=>x.id===Number(b.dataset.print));if(o){const w=window.open("","_blank");if(w){w.document.write("<html><head><title>QuickCart Receipt</title><style>body{font:14px monospace;white-space:pre-wrap;padding:24px}</style></head><body>"+esc(receiptText(o))+"</body></html>");w.document.close();w.print();}else notify("Allow pop-ups to print the receipt.");}return}
     if(b.dataset.removeExpired){const p=state.products.find(x=>x.id===Number(b.dataset.removeExpired));if(p&&confirm("Remove "+p.stock+" expired units of "+p.name+" from available stock?")){p.stock=0;save();render();notify("Expired stock removed from availability");}return}
     if(b.hasAttribute("data-save-store")){const v=$("#store-name").value.trim();if(v){state.store=v;save();render();notify("Store name saved");}return}
+    if(b.hasAttribute("data-logout")){localStorage.removeItem(SESSION_KEY);$("#app-shell");document.querySelector(".app-shell").hidden=true;$("#login-screen").hidden=false;$("#staff-id").value="";$("#login-error").textContent="";return}
     if(b.hasAttribute("data-reset")){if(confirm("Restore the sample catalogue and clear local orders?")){state=seed();save();render();notify("Sample data restored");}return}
     if(b.hasAttribute("data-close")){modal.close();return}
   });
@@ -143,4 +146,8 @@
   $("#modal").addEventListener("click",e=>{if(e.target===modal)modal.close();});
   document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("keydown",e=>{if(e.key==="Enter")go(b.dataset.go)}));
   save();render();
+  const loginScreen=$("#login-screen"), appShell=document.querySelector(".app-shell"), loginForm=$("#login-form");
+  let savedSession=null;try{savedSession=JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{}
+  if(savedSession&&/^\\d{4,8}$/.test(String(savedSession.staffId||""))){loginScreen.hidden=true;appShell.hidden=false}
+  loginForm.addEventListener("submit",e=>{e.preventDefault();const staffId=$("#staff-id").value.trim();if(!/^\\d{4,8}$/.test(staffId)){ $("#login-error").textContent="Enter a valid staff ID (4–8 digits).";return; }localStorage.setItem(SESSION_KEY,JSON.stringify({staffId,signedInAt:new Date().toISOString()}));$("#login-error").textContent="";loginScreen.hidden=true;appShell.hidden=false;notify("Welcome to QuickCart");});
 })();
