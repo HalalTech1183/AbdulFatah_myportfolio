@@ -1,0 +1,6 @@
+{
+  "appId": "com.halaltech.quickcart",
+  "appName": "QuickCart",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
