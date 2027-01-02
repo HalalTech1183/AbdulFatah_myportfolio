@@ -131,7 +131,7 @@
     if(b.dataset.print){const o=state.orders.find(x=>x.id===Number(b.dataset.print));if(o){const w=window.open("","_blank");if(w){w.document.write("<html><head><title>QuickCart Receipt</title><style>body{font:14px monospace;white-space:pre-wrap;padding:24px}</style></head><body>"+esc(receiptText(o))+"</body></html>");w.document.close();w.print();}else notify("Allow pop-ups to print the receipt.");}return}
     if(b.dataset.removeExpired){const p=state.products.find(x=>x.id===Number(b.dataset.removeExpired));if(p&&confirm("Remove "+p.stock+" expired units of "+p.name+" from available stock?")){p.stock=0;save();render();notify("Expired stock removed from availability");}return}
     if(b.hasAttribute("data-save-store")){const v=$("#store-name").value.trim();if(v){state.store=v;save();render();notify("Store name saved");}return}
-    if(b.hasAttribute("data-logout")){localStorage.removeItem(SESSION_KEY);$("#app-shell");document.querySelector(".app-shell").hidden=true;$("#login-screen").hidden=false;$("#staff-id").value="";$("#login-error").textContent="";return}
+    if(b.hasAttribute("data-logout")){localStorage.removeItem(SESSION_KEY);document.querySelector(".app-shell").hidden=true;$("#login-screen").hidden=false;$("#staff-id").value="";$("#login-error").textContent="";return}
     if(b.hasAttribute("data-reset")){if(confirm("Restore the sample catalogue and clear local orders?")){state=seed();save();render();notify("Sample data restored");}return}
     if(b.hasAttribute("data-close")){modal.close();return}
   });
@@ -148,6 +148,6 @@
   save();render();
   const loginScreen=$("#login-screen"), appShell=document.querySelector(".app-shell"), loginForm=$("#login-form");
   let savedSession=null;try{savedSession=JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{}
-  if(savedSession&&/^\\d{4,8}$/.test(String(savedSession.staffId||""))){loginScreen.hidden=true;appShell.hidden=false}
-  loginForm.addEventListener("submit",e=>{e.preventDefault();const staffId=$("#staff-id").value.trim();if(!/^\\d{4,8}$/.test(staffId)){ $("#login-error").textContent="Enter a valid staff ID (4–8 digits).";return; }localStorage.setItem(SESSION_KEY,JSON.stringify({staffId,signedInAt:new Date().toISOString()}));$("#login-error").textContent="";loginScreen.hidden=true;appShell.hidden=false;notify("Welcome to QuickCart");});
+  if(savedSession&&/^\d{4,8}$/.test(String(savedSession.staffId||""))){loginScreen.hidden=true;appShell.hidden=false}
+  loginForm.addEventListener("submit",e=>{e.preventDefault();const staffId=$("#staff-id").value.trim();if(!/^\d{4,8}$/.test(staffId)){ $("#login-error").textContent="Enter a valid staff ID (4–8 digits).";return; }localStorage.setItem(SESSION_KEY,JSON.stringify({staffId,signedInAt:new Date().toISOString()}));$("#login-error").textContent="";loginScreen.hidden=true;appShell.hidden=false;notify("Welcome to QuickCart");});
 })();
