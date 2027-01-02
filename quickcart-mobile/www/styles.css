@@ -4,3 +4,63 @@
 @media(max-width:640px){.sidebar{display:none}.main-area{margin:0}.topbar{height:57px;padding:0 16px}.mobile-brand{display:flex;align-items:center;gap:8px;font:800 14px Manrope}.mobile-brand .brand-mark{width:30px;height:30px;border-radius:9px;font-size:16px}.breadcrumbs{display:none}.topbar-actions{gap:9px}.connection-pill{font-size:8px;padding:6px 8px}.profile-button{width:29px;height:29px}.page-content{padding:22px 15px 95px}.page-heading{margin-bottom:18px}.page-heading h1{font-size:22px}.page-heading p.sub{font-size:10px;line-height:1.5}.page-heading .button{padding:8px 10px;font-size:9px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:21px;margin:9px 0 3px}.metric-top{font-size:9px}.metric-icon{width:25px;height:25px}.metric small{font-size:8px}.dashboard-grid{gap:12px}.panel-head{padding:14px}.panel-body{padding:13px}.list-table th,.list-table td{padding:10px 8px}.list-table th{font-size:8px}.list-table td,.list-table td b{font-size:9px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{gap:7px}.search{max-width:none;min-width:130px}.form-grid{grid-template-columns:1fr 1fr}.report-summary{gap:7px}.report-stat{padding:10px}.report-stat b{font-size:14px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:transparent;color:#8792a3;display:grid;justify-items:center;gap:3px;padding:3px}.mobile-nav button i{font-style:normal;font-size:18px;line-height:1}.mobile-nav button small{font-size:8px}.mobile-nav button.active{color:var(--blue);font-weight:800}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}.modal{max-height:85dvh}.settings-row{padding:12px}}
 @media(max-width:370px){.metrics{grid-template-columns:1fr 1fr}.page-heading{align-items:center}.page-heading .button{max-width:110px}.report-summary{grid-template-columns:1fr 1fr}}
 @media print{.sidebar,.topbar,.mobile-nav,.page-heading,.toast{display:none!important}.main-area{margin:0}.page-content{padding:0}.receipt{border:0}}
+
+
+/* Accessibility, Android system-bar spacing and login screen */
+[hidden]{display:none!important}
+@media(max-width:640px){
+  body{padding-top:max(env(safe-area-inset-top,0px),26px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .topbar{top:max(env(safe-area-inset-top,0px),26px)}
+  .mobile-nav{padding-bottom:max(env(safe-area-inset-bottom,0px),8px)}
+}
+:root{font-size:16px}
+.page-heading h1{font-size:clamp(23px,2.4vw,29px)}
+.page-heading p.sub{font-size:13px;line-height:1.55}
+.eyebrow,.nav-label{font-size:11px}
+.side-nav button,.settings-link{font-size:14px}
+.breadcrumbs{font-size:13px}
+.connection-pill{font-size:11px}
+.metric-top{font-size:12px}
+.metric strong{font-size:27px}
+.metric small{font-size:11px}
+.panel-head h2{font-size:16px}
+.panel-head p{font-size:12px}
+.list-table th{font-size:11px}
+.list-table td,.list-table td b{font-size:13px}
+.badge{font-size:10px}
+.button{font-size:13px;padding:10px 14px}
+.button.small{font-size:12px;padding:7px 10px}
+.quick-card b{font-size:13px}
+.quick-card small,.field label,.settings-row small,.settings-row b{font-size:12px}
+.search,.select,.field input,.field select{font-size:14px;min-height:42px}
+.catalog-item b{font-size:13px}
+.catalog-item small{font-size:12px}
+.catalog-item strong{font-size:14px}
+.cart-line,.totals{font-size:13px}
+.mobile-nav button small{font-size:11px}
+.report-bars,.bar-row{font-size:12px}
+.empty{font-size:13px}
+.modal-head h2{font-size:17px}
+.receipt{font-size:13px}
+@media(max-width:640px){
+  .page-content{padding:20px 15px 105px}
+  .page-heading h1{font-size:24px}
+  .metric{padding:14px}
+  .metric strong{font-size:24px}
+  .list-table th{font-size:10px}
+  .list-table td,.list-table td b{font-size:12px}
+  .mobile-nav button i{font-size:21px}
+  .mobile-nav button small{font-size:11px}
+}
+.login-screen{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(circle at 15% 10%,#e7efff 0,transparent 35%),#f5f7fb}
+.login-card{width:min(100%,420px);background:#fff;border:1px solid #e5eaf2;border-radius:20px;padding:34px;box-shadow:0 18px 55px rgba(27,43,71,.09)}
+.login-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:#285bc6;color:#fff;font:800 28px Manrope,sans-serif;box-shadow:0 6px 15px #285bc633}
+.login-eyebrow{font-size:11px;letter-spacing:.14em;color:#71809a;font-weight:800;margin:25px 0 9px}
+.login-card h1{font:800 27px Manrope,sans-serif;letter-spacing:-.04em;margin:0;color:#172235}
+.login-copy{font-size:14px;line-height:1.6;color:#758196;margin:10px 0 25px}
+.login-card label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.login-card input{width:100%;height:50px;border:1px solid #dfe5ed;border-radius:10px;padding:0 14px;font-size:16px;outline:none}
+.login-submit{width:100%;height:49px;margin-top:14px;font-size:15px}
+.login-note{font-size:11px;line-height:1.6;color:#8792a3;margin:18px 0 0}
+.login-error{font-size:12px;color:#c34444;min-height:16px;margin:8px 0 0}
+@media(max-width:420px){.login-card{padding:26px 22px}.login-card h1{font-size:25px}}
