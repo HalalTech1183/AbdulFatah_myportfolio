@@ -12,7 +12,20 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <form id="login-form" class="login-card">
+      <span class="login-mark">Q</span>
+      <p class="login-eyebrow">RETAIL OPERATIONS</p>
+      <h1 id="login-title">Welcome to QuickCart</h1>
+      <p class="login-copy">Sign in with your staff ID to open your store workspace.</p>
+      <label for="staff-id">Staff ID</label>
+      <input id="staff-id" name="staffId" inputmode="numeric" autocomplete="username" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Enter your staff ID" required>
+      <button class="button primary login-submit" type="submit">Continue to QuickCart</button>
+      <p class="login-note">Local preview sign-in · Account verification will be connected to the QuickCart server.</p>
+      <p id="login-error" class="login-error" role="alert"></p>
+    </form>
+  </section>
+  <div class="app-shell" hidden>
     <aside class="sidebar">
       <a class="brand" href="#" data-go="home"><span class="brand-mark">Q</span><span><b>QuickCart</b><small>RETAIL OPERATIONS</small></span></a>
       <div class="store-switch"><span class="store-avatar">S</span><span><b>My Store</b><small>Local workspace</small></span><span class="chevron">⌄</span></div>
