@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="QuickCart retail management mobile application preview">
+  <title>QuickCart</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="QuickCart home">
+        <span class="brand-mark">Q</span>
+        <span><strong>QuickCart</strong><small>Retail management</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="preview-tag">Preview</span>
+        <button class="avatar" type="button" aria-label="Profile">A</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">STORE OVERVIEW</p>
+          <h1>Good day, Abdul.</h1>
+          <p class="muted">Here's what's happening in your store.</p>
+        </div>
+        <div class="sync-pill"><span class="sync-dot"></span> Offline-ready preview</div>
+      </section>
+
+      <section class="role-switch" aria-label="Preview role">
+        <button class="role-btn active" data-role="employee" aria-pressed="true">Employee view</button>
+        <button class="role-btn" data-role="customer" aria-pressed="false">Customer view</button>
+      </section>
+
+      <section class="metrics" aria-label="Store summary">
+        <article class="metric-card">
+          <span class="metric-label">Products</span>
+          <strong>245</strong>
+          <span class="metric-foot">Across 6 categories</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Low stock</span>
+          <strong class="warning-number">08</strong>
+          <span class="metric-foot">Needs attention</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Today's sales</span>
+          <strong>SAR 2,840</strong>
+          <span class="metric-foot">Sample preview data</span>
+        </article>
+      </section>
+
+      <section class="section-block" id="employee-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">INVENTORY</p><h2>Stock overview</h2></div>
+          <button class="text-button" id="view-all">View all</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="product-search" type="search" placeholder="Search products" autocomplete="off">
+        </label>
+        <div class="filter-row" aria-label="Inventory filters">
+          <button class="filter-chip active" data-filter="all" aria-pressed="true">All items</button>
+          <button class="filter-chip" data-filter="low" aria-pressed="false">Low stock</button>
+          <button class="filter-chip" data-filter="expiry" aria-pressed="false">Expiry watch</button>
+        </div>
+        <div class="product-list" id="product-list">
+          <article class="product-row" data-name="Galaxy S24" data-stock="healthy" data-expiry="no">
+            <div class="product-icon electronics">G</div>
+            <div class="product-info"><strong>Galaxy S24</strong><span>Electronics · #5001</span></div>
+            <div class="stock-info"><strong>10 units</strong><span class="stock-status healthy">In stock</span></div>
+          </article>
+          <article class="product-row" data-name="Cotton T-Shirt" data-stock="low" data-expiry="no">
+            <div class="product-icon clothing">T</div>
+            <div class="product-info"><strong>Cotton T-Shirt</strong><span>Clothing · #5002</span></div>
+            <div class="stock-info"><strong>4 units</strong><span class="stock-status low">Low stock</span></div>
+          </article>
+          <article class="product-row" data-name="Fresh Milk" data-stock="healthy" data-expiry="yes">
+            <div class="product-icon grocery">M</div>
+            <div class="product-info"><strong>Fresh Milk</strong><span>Dairy · #5004</span></div>
+            <div class="stock-info"><strong>30 units</strong><span class="stock-status expiry">Expiry watch</span></div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No matching products in this preview.</p>
+      </section>
+
+      <section class="section-block quick-actions" id="actions-panel">
+        <div class="section-heading"><div><p class="eyebrow">SHORTCUTS</p><h2>Quick actions</h2></div></div>
+        <div class="action-grid">
+          <button class="action-card" data-action="restock"><span class="action-icon">＋</span><strong>Restock item</strong><small>Update stock levels</small></button>
+          <button class="action-card" data-action="add"><span class="action-icon">▣</span><strong>Add product</strong><small>Expand your catalogue</small></button>
+          <button class="action-card" data-action="report"><span class="action-icon">▤</span><strong>Sales report</strong><small>Review store activity</small></button>
+          <button class="action-card" data-action="expiry"><span class="action-icon">◷</span><strong>Expiry audit</strong><small>Check perishable items</small></button>
+        </div>
+      </section>
+
+      <section class="customer-panel" id="customer-panel" hidden>
+        <div class="customer-banner">
+          <p class="eyebrow">CUSTOMER SHOPPING</p>
+          <h2>Find what you need.</h2>
+          <p>Browse products, build your cart and review your orders.</p>
+          <button class="primary-button" id="browse-preview">Browse catalogue</button>
+        </div>
+        <div class="customer-shortcuts">
+          <article><span>▣</span><strong>My orders</strong><small>Order history and receipts</small></article>
+          <article><span>◉</span><strong>My wallet</strong><small>Available balance</small></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-tab="inventory"><span>▦</span><small>Inventory</small></button>
+      <button class="nav-item" data-tab="orders"><span>▤</span><small>Orders</small></button>
+      <button class="nav-item" data-tab="more"><span>•••</span><small>More</small></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="preview-note">Sample interface only · Not connected to live store data</footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
